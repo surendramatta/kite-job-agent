@@ -30,7 +30,7 @@ export async function launchBrowser(): Promise<AgentBrowser | null> {
     "/usr/bin/chromium",
     "/usr/bin/chromium-browser",
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-  ].filter((p): p is string => Boolean(p && fs.existsSync(p)));
+  ].filter((p): p is string => Boolean(p && fs.existsSync(/* turbopackIgnore: true */ p)));
 
   try {
     return await chromium.launch(common);

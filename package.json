@@ -2,7 +2,10 @@
   "name": "kite",
   "version": "2.0.0",
   "private": true,
-  "description": "Kite \u2014 your job hunt, on autopilot. Private, self-hosted AI job application agent.",
+  "description": "Kite — your job hunt, on autopilot. Private, self-hosted AI job application agent.",
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -11,14 +14,15 @@
     "seed": "node scripts/seed.mjs",
     "refresh-jobs": "node scripts/refresh-jobs.mjs",
     "apply-bot": "node scripts/apply-bot.mjs",
-    "worker": "node scripts/worker-loop.mjs"
+    "worker": "node scripts/worker-loop.mjs",
+    "check": "npm run build && npm audit --omit=dev"
   },
   "dependencies": {
     "better-sqlite3": "^12.11.1",
     "imapflow": "^1.4.7",
     "mailparser": "^3.9.14",
     "mammoth": "^1.12.0",
-    "next": "^15.5.20",
+    "next": "^16.3.3",
     "pdf-parse": "^2.4.5",
     "playwright": "^1.61.1",
     "react": "^19.2.7",

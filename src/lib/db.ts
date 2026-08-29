@@ -3,7 +3,9 @@ import path from "path";
 import fs from "fs";
 
 const DATA_DIR = process.env.KITE_DATA_DIR || path.join(process.cwd(), "data");
-if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+if (!fs.existsSync(/* turbopackIgnore: true */ DATA_DIR)) {
+  fs.mkdirSync(/* turbopackIgnore: true */ DATA_DIR, { recursive: true });
+}
 
 const globalForDb = globalThis as unknown as { __db?: Db };
 
