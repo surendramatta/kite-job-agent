@@ -4,7 +4,7 @@
   "private": true,
   "description": "Kite — your job hunt, on autopilot. Private, self-hosted AI job application agent.",
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=22.12.0"
   },
   "scripts": {
     "dev": "next dev",
@@ -15,7 +15,8 @@
     "refresh-jobs": "node scripts/refresh-jobs.mjs",
     "apply-bot": "node scripts/apply-bot.mjs",
     "worker": "node scripts/worker-loop.mjs",
-    "check": "npm run build && npm audit --omit=dev"
+    "check": "npm test && npm run build && npm audit --omit=dev",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs"
   },
   "dependencies": {
     "better-sqlite3": "^12.11.1",

@@ -37,9 +37,10 @@ export function createSessionToken() {
 }
 
 export function verifySessionToken(token: string) {
+  if (!/^\d+\.[a-f0-9]{64}$/.test(token)) return false;
   const [expiresRaw, signature] = token.split(".");
   const expires = Number(expiresRaw);
-  if (!Number.isFinite(expires) || expires < Math.floor(Date.now() / 1000) || !signature) return false;
+  if (!Number.isSafeInteger(expires) || expires <= Math.floor(Date.now() / 1000) || !signature) return false;
   const expected = createHmac("sha256", sessionSecret()).update(`kite:${expires}`).digest("hex");
   return safeEqual(signature, expected);
 }

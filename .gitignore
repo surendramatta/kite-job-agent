@@ -2,6 +2,10 @@ node_modules/
 .next/
 data/
 data/uploads/
-.env*.local
+.env*
+!.env.example
+*.pem
+*.key
+coverage/
 *.tsbuildinfo
 next-env.d.ts

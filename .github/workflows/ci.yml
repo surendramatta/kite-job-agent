@@ -27,3 +27,6 @@ jobs:
 
       - name: Build and audit
         run: npm run check
+
+      - name: Check tracked files for common credential patterns
+        run: python .github/scripts/check-secrets.py
