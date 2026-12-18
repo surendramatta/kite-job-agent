@@ -1,3 +1,4 @@
+import { uploadsDir } from "@/lib/paths";
 import { NextRequest, NextResponse } from "next/server";
 import path from "path";
 import fs from "fs";
@@ -54,10 +55,10 @@ export async function POST(req: NextRequest) {
   }
 
   // Keep the original file so the apply agent can upload it into ATS forms.
-  const uploadsDir = path.join(process.cwd(), "data", "uploads");
-  fs.mkdirSync(uploadsDir, { recursive: true });
+  const uploads = uploadsDir();
+  fs.mkdirSync(uploads, { recursive: true });
   const safeName = `${Date.now()}-${file.name.replace(/[^\w.-]/g, "_")}`;
-  const filePath = path.join(uploadsDir, safeName);
+  const filePath = path.join(uploads, safeName);
   fs.writeFileSync(filePath, buf);
   if (ext === ".pdf") setSetting("resume_pdf_path", filePath);
 

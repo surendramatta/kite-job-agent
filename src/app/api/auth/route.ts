@@ -6,14 +6,22 @@ import {
   sessionCookieOptions,
   verifyPassword,
 } from "@/lib/auth";
+import { clientKey, createFailureThrottle } from "@/lib/login-throttle";
 
 export const dynamic = "force-dynamic";
+
+const throttle = createFailureThrottle();
 
 function validEmail(email: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
 export async function POST(req: NextRequest) {
+  const key = clientKey(req.headers);
+  if (throttle.isLocked(key)) {
+    return NextResponse.redirect(new URL("/login?error=locked", req.url), 303);
+  }
+
   const form = await req.formData();
   const email = String(form.get("email") ?? "").trim().toLowerCase();
   const password = String(form.get("password") ?? "");
@@ -38,10 +46,13 @@ export async function POST(req: NextRequest) {
     const passwordMatches = verifyPassword(password, storedPassword);
 
     if (!emailMatches || !passwordMatches) {
-      return NextResponse.redirect(new URL("/login?error=wrong", req.url), 303);
+      throttle.recordFailure(key);
+      const error = throttle.isLocked(key) ? "locked" : "wrong";
+      return NextResponse.redirect(new URL(`/login?error=${error}`, req.url), 303);
     }
   }
 
+  throttle.reset(key);
   const response = NextResponse.redirect(new URL("/dashboard", req.url), 303);
   response.cookies.set("kite_auth", createSessionToken(), sessionCookieOptions);
   return response;

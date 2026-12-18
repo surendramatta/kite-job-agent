@@ -2,23 +2,7 @@
 // confirmations and recruiter replies, threads them onto the right
 // application, and moves statuses — Kite's answer to Tsenta's managed email.
 import { getDb, getSetting, setSetting, logEvent } from "./db";
-
-type Classified = { category: string; status: string | null };
-
-function classify(subject: string, body: string): Classified {
-  const t = `${subject}\n${body}`.toLowerCase();
-  if (/unfortunately|not (be )?moving forward|other candidates|decided to (pursue|proceed with)|no longer under consideration|regret to/i.test(t))
-    return { category: "rejection", status: "rejected" };
-  if (/offer letter|pleased to offer|extend an offer/.test(t)) return { category: "offer", status: "offer" };
-  if (/interview|schedule (a )?(call|meeting|chat)|availability|calendly|phone screen/.test(t))
-    return { category: "interview", status: "interviewing" };
-  if (/assessment|coding (test|challenge)|take-home|hackerrank|codesignal/.test(t))
-    return { category: "assessment", status: "needs_you" };
-  if (/verify|confirm your email|activation/.test(t)) return { category: "verification", status: null };
-  if (/thank you for (applying|your (application|interest))|application (received|submitted|confirmation)|we('ve| have) received your application/.test(t))
-    return { category: "applied", status: null };
-  return { category: "", status: null };
-}
+import { classify } from "./email-classify";
 
 // Match an email to a tracked application by company name appearing in the
 // sender, subject or body.

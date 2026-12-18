@@ -9,3 +9,7 @@ data/uploads/
 coverage/
 *.tsbuildinfo
 next-env.d.ts
+
+# macOS and logs
+.DS_Store
+*.log
