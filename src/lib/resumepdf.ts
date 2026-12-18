@@ -1,5 +1,6 @@
 // Renders a tailored ATS resume to PDF with the agent's browser, so every
 // application uploads a resume rewritten for that specific job.
+import { uploadsDir } from "./paths";
 import path from "path";
 import fs from "fs";
 import { getDb, getProfile, Application } from "./db";
@@ -63,7 +64,7 @@ export async function ensureTailoredPdf(appId: number): Promise<string | null> {
     | undefined;
   if (!app?.tailored_resume_json) return null;
 
-  const dir = path.join(process.cwd(), "data", "uploads");
+  const dir = uploadsDir();
   fs.mkdirSync(dir, { recursive: true });
   const profile = getProfile();
   const fileBase = `${(profile.full_name || "resume").replace(/[^\w]+/g, "_")}_resume_app${appId}`;

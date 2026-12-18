@@ -1,5 +1,6 @@
 // In-app apply agent: fills and submits Greenhouse/Lever application forms
 // from the user's profile, entirely inside the Next.js server process.
+import { runsDir } from "./paths";
 import fs from "fs";
 import path from "path";
 import { getDb, getProfile, getSetting, setSetting, logEvent } from "./db";
@@ -86,7 +87,7 @@ async function processInner(limit: number): Promise<{ processed: number; error?:
     let result = "error";
     const page = await context.newPage();
     // Live view: every step is captured so the user can watch what happened.
-    const shotDir = path.join(process.env.KITE_DATA_DIR || path.join(process.cwd(), "data"), "runs", String(job.job_id));
+    const shotDir = path.join(runsDir(), String(job.job_id));
     fs.mkdirSync(shotDir, { recursive: true });
     for (const f of fs.readdirSync(shotDir)) fs.unlinkSync(path.join(shotDir, f));
     let shotNo = 0;

@@ -40,7 +40,8 @@ import fs from "fs";
 import { fileURLToPath } from "url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const dataDir = path.join(root, "data");
+// Same location rule as the app (src/lib/db.ts): KITE_DATA_DIR wins, else ./data.
+const dataDir = process.env.KITE_DATA_DIR || path.join(root, "data");
 fs.mkdirSync(dataDir, { recursive: true });
 
 export function openDb() {

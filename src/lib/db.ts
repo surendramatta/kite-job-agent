@@ -1,8 +1,9 @@
 import { openDatabase, Db } from "./sqlite";
+import { dataDir } from "./paths";
 import path from "path";
 import fs from "fs";
 
-const DATA_DIR = process.env.KITE_DATA_DIR || path.join(process.cwd(), "data");
+const DATA_DIR = dataDir();
 if (!fs.existsSync(/* turbopackIgnore: true */ DATA_DIR)) {
   fs.mkdirSync(/* turbopackIgnore: true */ DATA_DIR, { recursive: true });
 }
