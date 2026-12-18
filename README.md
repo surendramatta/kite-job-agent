@@ -17,6 +17,37 @@ Find relevant roles, prepare application materials, and track what actually happ
 
 ATS behavior changes. CAPTCHA, verification, unsupported forms and uncertain outcomes need manual attention. A prepared document is not proof of a submitted application.
 
+## Screens
+
+![Launchpad dashboard with sample data](docs/screenshots/kite-dashboard.png)
+
+![Flights tracker showing application stages](docs/screenshots/kite-tracker.png)
+
+The screenshots use the demo seed data (`npm run seed`), not a real job search.
+
+## Guardrails
+
+Kite is built so that nothing is sent to an employer without a visible decision from you:
+
+- **Approve before sending (default).** Each prepared application waits in the review screen. Nothing is submitted until you click *Approve & send*.
+- **Autopilot is off by default.** Turning it on lets Kite prepare matching applications on a schedule; matches still wait for your review.
+- **Hands-off is a separate, explicit opt-in** (`autopilot_hands_off`, off by default). Only with it on does Kite skip your review and submit matches automatically.
+- **Dry-run mode** (`agent_dry_run`, off by default) makes the apply bot fill forms but never click submit. Use it to test a new ATS before trusting it.
+- **Submitted needs proof.** An application becomes *submitted* only when you confirm it, the apply bot reaches a confirmation page, or an ATS confirmation email arrives. Prepared materials alone never count.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  UI[Browser] --> App[Next.js app<br/>UI + API]
+  App --> DB[(SQLite<br/>profile, jobs, applications)]
+  Worker[Worker<br/>Playwright apply bot] --> DB
+  Worker --> ATS[ATS job forms]
+  Worker --> Mail[IMAP mailbox<br/>confirmations and replies]
+  App -. optional .-> Feeds[Job feeds]
+  App -. optional .-> AI[AI providers]
+```
+
 ## Start locally
 
 Requires Node.js 22.12+ and npm.
@@ -63,6 +94,10 @@ Built in and tested: every page and API route except login, health and the worke
 Still requires validation in your own environment: provider and API-key configuration, IMAP email syncing against your mailbox, and real ATS submissions, which depend on each site's current form and anti-bot rules. Public hosting should also put the service behind TLS and a reverse proxy that sets a trustworthy `X-Forwarded-For`, because the login lockout keys on that header. Failed-login state is held in memory, so it resets on restart.
 
 Read [SECURITY.md](SECURITY.md). Never commit resumes, databases, browser sessions or live credentials.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
 
 ## Related projects
 
