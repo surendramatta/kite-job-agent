@@ -56,7 +56,11 @@ Storage is local to your deployment, but network operations can send data to job
 
 ## Scope and remaining work
 
-This is a **single-owner beta**, not a multi-tenant SaaS. Do not share one instance with unrelated users. Account setup, provider configuration, email syncing and real ATS workflows need environment-specific validation. Additional priorities include broader integration coverage and abuse protection for public hosting.
+This is a **single-owner beta**, not a multi-tenant SaaS. Do not share one instance with unrelated users.
+
+Built in and tested: every page and API route except login, health and the worker endpoint requires a signed session (verified in the request proxy); the worker endpoint requires a server-to-server bearer secret; repeated failed sign-ins from one address lock that address out for 15 minutes; email classification and login throttling have unit tests.
+
+Still requires validation in your own environment: provider and API-key configuration, IMAP email syncing against your mailbox, and real ATS submissions, which depend on each site's current form and anti-bot rules. Public hosting should also put the service behind TLS and a reverse proxy that sets a trustworthy `X-Forwarded-For`, because the login lockout keys on that header. Failed-login state is held in memory, so it resets on restart.
 
 Read [SECURITY.md](SECURITY.md). Never commit resumes, databases, browser sessions or live credentials.
 

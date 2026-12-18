@@ -66,6 +66,12 @@ export default async function LoginPage({
             </p>
           )}
 
+          {error === "locked" && (
+            <p className="hint !text-[var(--red)]">
+              Too many failed attempts. Wait 15 minutes and try again.
+            </p>
+          )}
+
           {error === "email" && (
             <p className="hint !text-[var(--red)]">
               Enter a valid email address.
